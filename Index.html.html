@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham's Farm – Pure. Natural. Sustainable.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Josefin+Sans:wght@300;400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #3B2A1A;
+    --earth: #6B4C2A;
+    --wheat: #D4A853;
+    --leaf: #4A7C3F;
+    --sage: #8AAE7E;
+    --sky: #C8DDE8;
+    --cream: #F5EDD8;
+    --fog: #EAE0CC;
+    --white: #FDFAF4;
+    --dark: #1C1208;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--white);
+    color: var(--soil);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(28,18,8,0.92);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    border-bottom: 1px solid rgba(212,168,83,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--wheat);
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--fog);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--wheat); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(28,18,8,0.72) 0%, rgba(74,124,63,0.35) 60%, rgba(28,18,8,0.8) 100%),
+      url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 8vw;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--white));
+  }
+  .hero-tag {
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--sage);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--sage); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--wheat);
+  }
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+    color: rgba(245,237,216,0.75);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .hero-shloka {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--sage);
+    border-left: 2px solid var(--wheat);
+    padding-left: 1rem;
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    font-family: 'Josefin Sans', sans-serif;
+    background: var(--wheat);
+    color: var(--soil);
+    border: none;
+    padding: 0.9rem 2.4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--soil);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 3rem 6vw;
+    gap: 1px;
+  }
+  .stat {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(212,168,83,0.2);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--wheat);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  /* ── SECTION COMMON ── */
+  .section { padding: 7rem 8vw; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after { content: ''; width: 40px; height: 1px; background: var(--leaf); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--soil);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--leaf); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 1.15rem; line-height: 1.9;
+    color: var(--earth);
+    margin-bottom: 1.2rem;
+  }
+  .about-img {
+    position: relative;
+  }
+  .about-img img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    filter: sepia(15%) contrast(1.05);
+  }
+  .about-img::before {
+    content: '';
+    position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 2px solid var(--wheat);
+    z-index: 0;
+  }
+  .about-img img { position: relative; z-index: 1; }
+
+  /* ── FARM DETAILS ── */
+  .details-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--fog);
+    border: 1px solid var(--fog);
+  }
+  .detail-card {
+    background: var(--white);
+    padding: 2rem 1.8rem;
+    transition: background 0.3s;
+  }
+  .detail-card:hover { background: var(--cream); }
+  .detail-icon {
+    font-size: 1.5rem; margin-bottom: 0.8rem;
+  }
+  .detail-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.4rem;
+  }
+  .detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--soil);
+    font-weight: 400;
+  }
+
+  /* ── CROPS ── */
+  .crops { background: var(--leaf); }
+  .crops .section-label { color: var(--sage); }
+  .crops .section-label::after { background: var(--sage); }
+  .crops .section-title { color: var(--cream); }
+  .crops-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 3rem;
+  }
+  .crop-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 2.5rem;
+    backdrop-filter: blur(4px);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .crop-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-4px); }
+  .crop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: var(--wheat); margin-bottom: 0.5rem;
+  }
+  .crop-season {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 1rem;
+  }
+  .crop-desc {
+    font-size: 1rem; color: rgba(245,237,216,0.8);
+    line-height: 1.8;
+  }
+
+  /* ── TRIBUTE ── */
+  .tribute {
+    background: var(--soil);
+    text-align: center;
+    padding: 6rem 8vw;
+  }
+  .tribute-inner {
+    max-width: 640px; margin: 0 auto;
+  }
+  .tribute-img {
+    width: 160px; height: 160px; border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--wheat);
+    margin-bottom: 2rem;
+    filter: sepia(30%) contrast(1.1);
+  }
+  .tribute-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: var(--cream); line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .tribute-name {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--wheat);
+    margin-bottom: 0.3rem;
+  }
+  .tribute-dates {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic; color: var(--sage);
+    font-size: 0.95rem;
+  }
+  .tribute-marathi {
+    font-size: 1rem; color: rgba(245,237,216,0.65);
+    line-height: 1.9; margin-top: 1.5rem;
+    font-style: italic;
+  }
+
+  /* ── LOCATION ── */
+  .location { background: var(--cream); }
+  .location-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .location-info p {
+    font-size: 1.1rem; line-height: 1.9; color: var(--earth);
+    margin-bottom: 0.6rem;
+  }
+  .location-info strong {
+    color: var(--soil); font-weight: 600;
+  }
+  .map-embed {
+    width: 100%; aspect-ratio: 4/3;
+    border: 0; filter: sepia(20%) contrast(1.05);
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--dark); text-align: center; }
+  .contact .section-title { color: var(--cream); }
+  .contact .section-label { color: var(--sage); justify-content: center; }
+  .contact .section-label::after { display: none; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog); text-decoration: none;
+    border: 1px solid rgba(212,168,83,0.4);
+    padding: 0.85rem 2rem;
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    border-color: var(--wheat); color: var(--wheat);
+    background: rgba(212,168,83,0.08);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(212,168,83,0.15);
+    padding: 2rem 8vw;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(234,224,204,0.4);
+  }
+  .footer-ids {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.1em;
+    color: rgba(234,224,204,0.3);
+    text-align: right; line-height: 1.8;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--wheat);
+    margin: 1.5rem 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .stat { border: none; border-bottom: 1px solid rgba(212,168,83,0.2); }
+    .about-grid, .location-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .details-grid { grid-template-columns: 1fr 1fr; }
+    .crops-grid { grid-template-columns: 1fr; }
+    .section { padding: 4rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌾 Shubham's Farm</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#crops">Crops</a></li>
+    <li><a href="#tribute">Tribute</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Est. April 1997 · Shevgaon, Maharashtra</div>
+  <h1>Shubham's<br><em>Farm</em></h1>
+  <p class="hero-sub">3 Acres of fertile land nurtured by the Godavari — farming with love, tradition, and respect for the earth.</p>
+  <blockquote class="hero-shloka">
+    कृषिं विना न जीवन्ति जीवाः सर्वे प्रणश्यति।<br>
+    तस्मात् कृषिं प्रयत्नेन कुर्वीत सुखसंयुतः॥<br>
+    <small style="font-size:0.85em;color:#8AAE7E;font-style:normal;">Jay Javan Jay Kisan</small>
+  </blockquote>
+  <a href="#about" class="btn-primary">Discover Our Farm</a>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Acres of Land</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">25+</div>
+    <div class="stat-label">Years of Farming</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Active Crops 2025</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Rooted in <em>Tradition</em></h2>
+      <div class="divider"></div>
+      <p>Since April 12, 1997, Shubham's Farm has flourished on the fertile banks of Maharashtra. For over 25 years, our family has cared for this land with love, patience, and deep respect for nature's rhythms.</p>
+      <p>Positioned close to the Godavari River, our 1.20-hectare farm enjoys clean water flow and a naturally cool, fresh environment — ideal conditions for traditional and sustainable farming.</p>
+      <p>We grow what the earth gives us willingly, following the wisdom passed down through generations, honoring both the soil and the seasons.</p>
+      <a href="#details" class="btn-primary" style="margin-top:1rem;">Farm Details</a>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Farm fields at sunrise">
+    </div>
+  </div>
+</section>
+
+<!-- FARM DETAILS -->
+<section class="section" id="details" style="background:var(--white);">
+  <div class="section-label">Registered Information</div>
+  <h2 class="section-title">Farm <em>Details</em></h2>
+  <div class="divider"></div>
+  <div class="details-grid" style="margin-top:2.5rem;">
+    <div class="detail-card">
+      <div class="detail-icon">🏷️</div>
+      <div class="detail-title">Farm Name</div>
+      <div class="detail-value">Shubham's Farm</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📅</div>
+      <div class="detail-title">Established</div>
+      <div class="detail-value">12th April 1997</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📐</div>
+      <div class="detail-title">Total Area</div>
+      <div class="detail-value">1.20 Ha (3 Acres)</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌊</div>
+      <div class="detail-title">Irrigation</div>
+      <div class="detail-value">Natural Flow – Godavari</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌱</div>
+      <div class="detail-title">Farming Method</div>
+      <div class="detail-value">Traditional & Sustainable</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">👩‍🌾</div>
+      <div class="detail-title">Owner</div>
+      <div class="detail-value">Sunita Salunke</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🗺️</div>
+      <div class="detail-title">Gut / Sub-Gut No.</div>
+      <div class="detail-value">164/3/1</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌍</div>
+      <div class="detail-title">Land Type</div>
+      <div class="detail-value">Fertile</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📍</div>
+      <div class="detail-title">Location</div>
+      <div class="detail-value">Mungi, Tal. Shevgaon, Ahilyanagar</div>
+    </div>
+  </div>
+</section>
+
+<!-- CROPS -->
+<section class="section crops" id="crops">
+  <div class="section-label">Season 2025</div>
+  <h2 class="section-title">Current <em>Crops</em></h2>
+  <div class="crops-grid">
+    <div class="crop-card">
+      <div class="crop-name">🫘 TUR (Pigeon Pea)</div>
+      <div class="crop-season">Kharif Season · June 2025</div>
+      <p class="crop-desc">Pigeon pea, known locally as TUR, is a drought-tolerant legume rich in protein. It enriches the soil with nitrogen while providing a valuable food crop — a cornerstone of Maharashtra's agricultural heritage.</p>
+    </div>
+    <div class="crop-card">
+      <div class="crop-name">🌿 Cotton</div>
+      <div class="crop-season">Kharif Season · June 2025</div>
+      <p class="crop-desc">Cotton thrives on our fertile Godavari-irrigated land. A classic Maharashtra cash crop, it represents both our economic livelihood and our continued commitment to the region's farming traditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRIBUTE -->
+<section class="tribute" id="tribute">
+  <div class="tribute-inner">
+    <div class="section-label" style="color:var(--sage);justify-content:center;margin-bottom:2rem;">In Loving Memory</div>
+    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&q=80" alt="Grandfather" class="tribute-img">
+    <blockquote class="tribute-quote">"You were not just a grandfather — you were our guru, our guide, our family's pillar of strength."</blockquote>
+    <div class="tribute-name">श्री. उत्तमराव नथुजी जाधव</div>
+    <div class="tribute-dates">कृषी ग्रामसेवक · 15 August 1952 – 10 August 2019</div>
+    <p class="tribute-marathi">तुम्ही फक्त आजोबा नव्हते — तुम्ही आमचे गुरु, मार्गदर्शक आणि आमच्या कुटुंबाचा आधारस्तंभ होते.<br>तुम्ही दिलेले मार्गदर्शन हेच आमचं खरं प्रेरणास्थान राहील..... Missing you Dada..</p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location" id="location">
+  <div class="location-grid">
+    <div class="location-info">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Our <em>Location</em></h2>
+      <div class="divider"></div>
+      <p><strong>Shubham Salunke Farm</strong></p>
+      <p>Survey 164/3/1, Jadhav Wasti</p>
+      <p>Mungi, Tal. Shevgaon</p>
+      <p>District Ahilyanagar, Maharashtra 414503</p>
+      <br>
+      <p><strong>ULPIN:</strong> 24520155016</p>
+      <p><strong>Ferfar No:</strong> 7029</p>
+      <p><strong>Farmer ID:</strong> 39204382431</p>
+      <br>
+      <a href="https://maps.app.goo.gl/WY8KM4DPxtngGvuB7" class="btn-primary" target="_blank">Open in Google Maps</a>
+    </div>
+    <div>
+      <iframe class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60230.87!2d75.01!3d19.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI4JzA5LjIiTiA3NcKwMDAnMzYuMCJF!5e0!3m2!1sen!2sin!4v1"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title" style="color:var(--cream);">Visit <em style="color:var(--wheat);">Shubham's Farm</em></h2>
+  <p style="color:rgba(245,237,216,0.6);font-size:1.1rem;max-width:480px;margin:0 auto 1rem;line-height:1.8;">
+    We welcome visitors, agro-enthusiasts, and anyone who loves the land. Reach out via WhatsApp or follow us on Instagram.
+  </p>
+  <div class="contact-links">
+    <a href="https://wa.me/917517403419" class="contact-link" target="_blank">💬 WhatsApp</a>
+    <a href="https://www.instagram.com/shubham__2617/" class="contact-link" target="_blank">📸 Instagram</a>
+    <a href="https://maps.app.goo.gl/WY8KM4DPxtngGvuB7" class="contact-link" target="_blank">📍 Google Maps</a>
+    <a href="https://share.google/ocBAmNRWF163rMLqE" class="contact-link" target="_blank">🏪 Google Business</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Shubham's Farm · Managed by Shubham Salunke</p>
+  <div class="footer-ids">
+    ULPIN: 24520155016 · Gut No: 164/3/1<br>
+    Mungi, Shevgaon, Ahilyanagar, MH 414503
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.detail-card, .crop-card, .stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
